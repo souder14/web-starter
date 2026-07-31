@@ -654,21 +654,8 @@ blockquote {
   z-index: 3;
 }
 
-.hero__doodle-layer {
-  position: absolute;
+.hero__doodles {
   z-index: 4;
-  inset: 0;
-  overflow: visible;
-}
-
-.hero__doodle {
-  position: absolute;
-  overflow: hidden;
-  will-change: transform;
-}
-
-.hero__doodle image {
-  pointer-events: none;
 }
 
 .hero__bubble {

@@ -3,7 +3,6 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ArrowRight, CalendarDays, Shapes } from "lucide-react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { HeroDoodles } from "./HeroDoodles";
 import { SketchPill } from "./Sketch";
 
 export function Hero() {
@@ -79,7 +78,14 @@ export function Hero() {
               fetchPriority="high"
               decoding="async"
             />
-            <HeroDoodles />
+            <img
+              className="hero__doodles"
+              src="/images/hero/doodles.svg"
+              alt=""
+              width="1200"
+              height="896"
+              decoding="async"
+            />
           </div>
         </div>
       </div>
