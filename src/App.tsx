@@ -192,7 +192,7 @@ export default function App() {
                       <h3>{service.title}</h3>
                       <p>{service.copy}</p>
                       <span className="service-card__cta">
-                        Learn more <ArrowRight size={14} strokeWidth={3} aria-hidden />
+                        Learn more <ArrowRight size={17} strokeWidth={3} aria-hidden />
                       </span>
                     </a>
                   </article>
