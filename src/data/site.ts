@@ -18,6 +18,7 @@ export const site = {
     location: "Los Angeles, CA",
   },
   nav: [
+    { label: "Home", id: "home" },
     { label: "Services", id: "services" },
     { label: "Work", id: "work" },
     { label: "AI Agents", id: "agents" },

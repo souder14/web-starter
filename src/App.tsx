@@ -18,6 +18,7 @@ import { Doodle } from "./components/Doodles";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { SketchFilters } from "./components/Sketch";
 import { site } from "./data/site";
 import { useReducedMotion } from "./hooks/useReducedMotion";
 
@@ -155,6 +156,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div ref={appRef}>
         <a className="skip-link" href="#main-content">Skip to main content</a>
+        <SketchFilters />
         <Header />
         <main id="main-content">
           <Hero />

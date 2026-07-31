@@ -1,6 +1,5 @@
 import { Mail, MapPin } from "lucide-react";
 import { site } from "../data/site";
-import { Logo } from "./Logo";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -8,7 +7,14 @@ export function Footer() {
     <footer className="site-footer ink-section">
       <div className="site-footer__grid shell shell--wide">
         <div className="footer-brand">
-          <Logo />
+          <img
+            className="footer-brand__logo"
+            src="/images/logo-lockup.svg"
+            alt={site.name}
+            width="967"
+            height="309"
+            loading="lazy"
+          />
           <p>Websites, AI agents, reviews, results.</p>
         </div>
         <div>

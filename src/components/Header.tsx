@@ -1,10 +1,26 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { site } from "../data/site";
 import { useActiveSection } from "../hooks/useActiveSection";
-import { Doodle } from "./Doodles";
-import { Logo } from "./Logo";
+import { MarkerUnderline, SketchCross, SketchEdge } from "./Sketch";
+
+function MenuLines() {
+  return (
+    <svg className="menu-toggle__lines" viewBox="0 0 44 26" aria-hidden="true" focusable="false">
+      <path
+        d="M7 7.4 L37 8.6"
+        fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"
+        filter="url(#sketch-stroke)"
+      />
+      <path
+        d="M7 18.5 L37 17.4"
+        fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round"
+        filter="url(#sketch-stroke)"
+      />
+    </svg>
+  );
+}
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -67,24 +83,37 @@ export function Header() {
       >
         <div className="site-header__inner shell shell--wide">
           <a className="brand-mark" href="#home" aria-label={`${site.name} home`}>
-            <Logo />
+            <img
+              className="brand-mark__logo"
+              src="/images/logo-lockup.svg"
+              alt=""
+              width="967"
+              height="309"
+            />
           </a>
 
           <nav className="desktop-nav" aria-label="Primary navigation">
-            {site.nav.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={activeSection === item.id ? "is-active" : undefined}
-                aria-current={activeSection === item.id ? "true" : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
+            {site.nav.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  className={isActive ? "is-active" : undefined}
+                  aria-current={isActive ? "true" : undefined}
+                >
+                  {item.label}
+                  {isActive && (
+                    <MarkerUnderline className="desktop-nav__mark" color="#ffdf00" strokeWidth={5} />
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
-          <a className="header-cta sticker-button" href="#contact">
-            Let&apos;s build <ArrowUpRight size={18} aria-hidden />
+          <a className="header-cta" href="#contact">
+            <span>Let&apos;s build something</span>
+            <ArrowRight size={18} strokeWidth={3} aria-hidden />
           </a>
 
           <button
@@ -92,34 +121,40 @@ export function Header() {
             type="button"
             className="menu-toggle"
             aria-expanded={menuOpen}
-            aria-controls="mobile-menu"
+            aria-controls="site-menu"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
+            {menuOpen ? (
+              <SketchCross className="menu-toggle__icon" strokeWidth={4.5} />
+            ) : (
+              <MenuLines />
+            )}
             <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
           </button>
-          <Doodle kind="crown" className="header-crown" color="#f7f0e4" />
         </div>
+        <SketchEdge className="site-header__edge" />
       </motion.header>
 
       <AnimatePresence>
         {menuOpen ? (
           <motion.div
-            id="mobile-menu"
+            id="site-menu"
             ref={menuRef}
             className="mobile-menu"
             role="dialog"
             aria-modal="true"
-            aria-label="Mobile navigation"
+            aria-label="Site navigation"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}
           >
-            <nav aria-label="Mobile primary">
+            <nav aria-label="Primary">
               {site.nav.map((item, index) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
+                  className={activeSection === item.id ? "is-active" : undefined}
+                  aria-current={activeSection === item.id ? "true" : undefined}
                   onClick={() => setMenuOpen(false)}
                 >
                   <span>0{index + 1}</span>
@@ -129,10 +164,10 @@ export function Header() {
             </nav>
             <a
               className="sticker-button mobile-menu__cta"
-              href="mailto:hello@erickbuiltit.com"
+              href="#contact"
               onClick={() => setMenuOpen(false)}
             >
-              Start a project <ArrowUpRight aria-hidden />
+              Let&apos;s build something <ArrowRight aria-hidden />
             </a>
           </motion.div>
         ) : null}
