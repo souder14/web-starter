@@ -513,7 +513,7 @@ blockquote {
   font-family: var(--font-display);
   font-size: clamp(2.9rem, 5.8vw, 5.5rem);
   font-weight: 400;
-  letter-spacing: 0;
+  letter-spacing: 1px/;
   line-height: 1.0;
   text-transform: uppercase;
   transform: rotate(-1.2deg);
