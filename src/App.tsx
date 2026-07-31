@@ -19,6 +19,7 @@ import { Doodle } from "./components/Doodles";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
+import { AnimatedStat } from "./components/AnimatedStat";
 import { SketchEdge, SketchFilters } from "./components/Sketch";
 import { site } from "./data/site";
 import { useMediaQuery } from "./hooks/useMediaQuery";
@@ -438,6 +439,25 @@ export default function App() {
           },
         });
       });
+
+      const statsBubble = appRef.current?.querySelector<HTMLElement>(".stats-bubble");
+      if (statsBubble) {
+        gsap.fromTo(
+          statsBubble,
+          { rotation: -5 },
+          {
+            rotation: 355,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".stats-section",
+              start: "top bottom",
+              end: "bottom top",
+              scrub: 1,
+              invalidateOnRefresh: true,
+            },
+          },
+        );
+      }
     },
     { scope: appRef, dependencies: [reducedMotion] },
   );
@@ -613,11 +633,14 @@ export default function App() {
                 <span>Real results.</span>
                 <strong>Real numbers.</strong>
               </div>
-              {site.stats.map((stat) => (
-                <div className="stat" key={stat.label} data-reveal>
-                  <strong>{stat.value}</strong>
-                  <span>{stat.label}</span>
-                </div>
+              {site.stats.map((stat, index) => (
+                <AnimatedStat
+                  index={index}
+                  key={stat.label}
+                  label={stat.label}
+                  reducedMotion={reducedMotion}
+                  value={stat.value}
+                />
               ))}
               <div className="stats-bubble hand-note">Your business<br />could be next.</div>
             </div>
