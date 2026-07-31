@@ -401,11 +401,12 @@ export default function App() {
 
       const statsBubble = appRef.current?.querySelector<HTMLElement>(".stats-bubble");
       if (statsBubble) {
+        // Small tilt only — text must stay readable for the full scroll range.
         gsap.fromTo(
           statsBubble,
-          { rotation: -5 },
+          { rotation: -15 },
           {
-            rotation: 355,
+            rotation: 15,
             ease: "none",
             scrollTrigger: {
               trigger: ".stats-section",
