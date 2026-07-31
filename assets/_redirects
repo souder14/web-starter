@@ -1,0 +1,5 @@
+# SPA deep links are handled by wrangler.jsonc:
+# assets.not_found_handling = "single-page-application"
+#
+# Do NOT add "/path  /index.html  200" rewrites here — Workers treats those as
+# redirects and rejects them as infinite loops when combined with SPA mode.

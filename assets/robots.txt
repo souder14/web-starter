@@ -1,0 +1,6 @@
+# Public site crawlers may index pages.
+# Update Sitemap URL to the production domain before launch.
+User-agent: *
+Allow: /
+
+Sitemap: https://example.com/sitemap.xml

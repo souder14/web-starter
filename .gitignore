@@ -1,0 +1,21 @@
+node_modules/
+dist/
+.wrangler/
+.agents/
+*.log
+.DS_Store
+Thumbs.db
+*.tsbuildinfo
+.playwright/
+playwright/
+.playwright.cli/
+.playwright-cli/
+.playwright-mcp/
+output/
+
+# Source video / design files (not deployed; keep local or LFS separately)
+source-media/
+*.mp4
+*.psd
+*.mov
+*.avi
