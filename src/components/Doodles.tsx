@@ -18,12 +18,14 @@ type DoodleProps = {
     | "sprinkles";
   className?: string;
   color?: string;
+  animated?: boolean;
 };
 
 export function Doodle({
   kind = "star",
   className = "",
   color = "currentColor",
+  animated = true,
 }: DoodleProps) {
   const filterId = `marker-${useId().replace(/:/g, "")}`;
   const common = {
@@ -46,7 +48,7 @@ export function Doodle({
       viewBox="0 0 100 100"
       aria-hidden="true"
       focusable="false"
-      data-doodle
+      data-doodle={animated ? true : undefined}
     >
       <defs>
         <filter id={filterId} x="-18%" y="-18%" width="136%" height="136%">
