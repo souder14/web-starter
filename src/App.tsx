@@ -24,6 +24,7 @@ import { SketchEdge, SketchFilters } from "./components/Sketch";
 import { site } from "./data/site";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { useReducedMotion } from "./hooks/useReducedMotion";
+import agentSvgMarkup from "./assets/ai-agent.svg?raw";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -373,14 +374,10 @@ function ProjectCarousel({ reducedMotion }: { reducedMotion: boolean }) {
 
 function AgentIllustration() {
   return (
-    <img
-      className="robot-illustration"
-      src="/images/ai-agent.svg"
-      alt="AI agent coordinating automated conversations and business tasks"
-      width="1200"
-      height="896"
-      loading="lazy"
-      decoding="async"
+    <div
+      className="robot-stage"
+      // Inlined SVG (grouped body + chat windows) so chat bubbles can animate.
+      dangerouslySetInnerHTML={{ __html: agentSvgMarkup }}
     />
   );
 }
@@ -544,7 +541,7 @@ export default function App() {
               <div className="split-feature__inner" data-reveal>
                 <header className="feature-heading">
                   <span className="feature-kicker">AI automation / always on</span>
-                  <h2>AI agents that work while you <em>sleep.</em></h2>
+                  <h2>More conversations.<br />More appointments.<br /><em>More customers.</em></h2>
                   <p className="feature-lead">
                     Give every lead a fast, helpful response—then keep the conversation moving without adding more busywork.
                   </p>
@@ -554,7 +551,6 @@ export default function App() {
                 <div className="agent-showcase">
                   <figure className="agent-visual">
                     <AgentIllustration />
-                    <figcaption><span aria-hidden />Active 24/7</figcaption>
                   </figure>
                   <ul className="agent-list">
                   {[
@@ -572,7 +568,6 @@ export default function App() {
                   <a className="button button--paper agent-cta" href="#contact">
                     Meet your AI agent <ArrowRight size={17} aria-hidden />
                   </a>
-                  <span className="feature-note">Built around your workflow.</span>
                 </footer>
               </div>
             </article>
