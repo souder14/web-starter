@@ -1944,15 +1944,45 @@ blockquote {
   .hero__content {
     max-width: 100%;
     padding: 28px 0 0;
+    text-align: center;
   }
 
   .hero__title {
     font-size: clamp(2.5rem, 10.5vw, 4rem);
-    transform: none;
+    /* Whisper of tilt — barely there vs desktop -1.2deg */
+    transform: rotate(-0.4deg);
+    transform-origin: center top;
   }
 
+  /* Soft copy tilt on smaller screens (GSAP clears its inline transform) */
   .hero__copy {
-    transform: none;
+    transform: rotate(-0.4deg);
+    transform-origin: center top;
+  }
+
+  .hero__actions {
+    justify-content: center;
+  }
+
+  /* Barely-there CTA tilts on mobile */
+  .hero-cta--yellow {
+    transform: rotate(-0.35deg);
+  }
+
+  .hero-cta--paper {
+    transform: rotate(0.3deg);
+  }
+
+  .hero-cta--yellow:hover {
+    transform: rotate(-0.15deg) translateY(-2px);
+  }
+
+  .hero-cta--paper:hover {
+    transform: rotate(0.15deg) translateY(-2px);
+  }
+
+  .hero-cta:active {
+    transform: translateY(1px);
   }
 
   .hero__visual {

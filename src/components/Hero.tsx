@@ -15,7 +15,12 @@ export function Hero() {
       const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
       timeline
         .from("[data-hero-line]", { opacity: 0, y: 46, duration: 0.6, stagger: 0.09 }, 0.1)
-        .from("[data-hero-copy]", { opacity: 0, y: 18, duration: 0.5 }, "-=0.25")
+        // clearProps so CSS can drop the slant on smaller screens after intro
+        .from(
+          "[data-hero-copy]",
+          { opacity: 0, y: 18, duration: 0.5, clearProps: "transform" },
+          "-=0.25",
+        )
         .from("[data-hero-actions] > *", { opacity: 0, y: 18, duration: 0.42, stagger: 0.09 }, "-=0.18")
         .from(
           "[data-hero-stack]",
