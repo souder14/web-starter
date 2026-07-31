@@ -1,29 +1,146 @@
-/**
- * Single source of truth for site identity and navigation.
- * Fill this in first when starting a new client project.
- * Also update: index.html meta, assets/robots.txt, assets/sitemap.xml, wrangler.jsonc name.
- */
+import {
+  Bot,
+  CodeXml,
+  MessagesSquare,
+  PanelsTopLeft,
+  PenTool,
+} from "lucide-react";
+
 export const site = {
-  name: "Site Name",
-  tagline: "A clear promise in one line",
+  name: "Erick Built It.",
+  shortName: "EBI",
+  tagline: "Built to stand out. Built to get results.",
   description:
-    "Short supporting description of what you do and who you help. Replace before launch.",
-  domain: "https://example.com",
+    "Websites, AI agents, review systems, and custom digital products for growing businesses.",
+  domain: "https://erickbuiltit.com",
   contact: {
-    email: "hello@example.com",
-    phone: "+1 (555) 000-0000",
-    phoneHref: "tel:+15550000000",
-    location: "City, State",
+    email: "hello@erickbuiltit.com",
+    location: "Los Angeles, CA",
   },
   nav: [
-    { label: "Home", id: "home" },
-    { label: "About", id: "about" },
+    { label: "Services", id: "services" },
     { label: "Work", id: "work" },
+    { label: "AI Agents", id: "agents" },
+    { label: "Reviews", id: "reviews" },
+    { label: "About", id: "about" },
+    { label: "FAQ", id: "faq" },
     { label: "Contact", id: "contact" },
   ],
-  social: {
-    // Add only real profiles before launch
-  },
+  services: [
+    {
+      title: "Web Design",
+      copy: "High-converting websites that look killer and turn visitors into customers.",
+      icon: PanelsTopLeft,
+    },
+    {
+      title: "Graphic Design",
+      copy: "Bold branding, logos, and visuals that make your business unforgettable.",
+      icon: PenTool,
+    },
+    {
+      title: "Software Development",
+      copy: "Custom web apps and tools built to streamline and scale your business.",
+      icon: CodeXml,
+    },
+    {
+      title: "AI Agent Building",
+      copy: "Smart AI agents that answer, qualify, follow up, and keep business moving.",
+      icon: Bot,
+    },
+    {
+      title: "Google Review Management",
+      copy: "More five-star reviews, stronger trust, and a reputation that wins.",
+      icon: MessagesSquare,
+    },
+  ],
+  projects: [
+    {
+      tag: "Web Design",
+      title: "Iron Peak Fitness",
+      subtitle: "High-Converting Website",
+      theme: "fitness",
+    },
+    {
+      tag: "Branding",
+      title: "Lumière Skincare",
+      subtitle: "Brand Identity & Packaging",
+      theme: "brand",
+    },
+    {
+      tag: "Software",
+      title: "FleetFlow",
+      subtitle: "Custom Web Application",
+      theme: "software",
+    },
+    {
+      tag: "Web Design",
+      title: "Built Right.",
+      subtitle: "Contractor Website",
+      theme: "contractor",
+    },
+  ],
+  stats: [
+    { value: "150+", label: "Projects completed" },
+    { value: "98%", label: "Client satisfaction" },
+    { value: "5.0★", label: "Average Google rating" },
+    { value: "250K+", label: "Leads generated for clients" },
+    { value: "$10M+", label: "Revenue impact delivered" },
+  ],
+  faq: [
+    {
+      question: "How long does a website take?",
+      answer:
+        "Most focused marketing sites launch in 4–8 weeks, depending on scope, feedback, and content readiness.",
+    },
+    {
+      question: "How much does it cost?",
+      answer:
+        "Every build is scoped around the business goal. After a quick discovery call, you’ll receive a clear proposal with no mystery fees.",
+    },
+    {
+      question: "Do you work with small businesses?",
+      answer:
+        "Yes. The systems are designed for ambitious small and growing businesses that need practical, measurable results.",
+    },
+    {
+      question: "Will my site be SEO friendly?",
+      answer:
+        "Yes. Every site includes semantic structure, fast-loading foundations, responsive layouts, and search-ready metadata.",
+    },
+    {
+      question: "Can you help with maintenance?",
+      answer:
+        "Yes. Ongoing care, optimization, automation, and growth support can be included after launch.",
+    },
+  ],
+  process: [
+    { number: "1", title: "Discover", copy: "Learn your business, goals, and challenges." },
+    { number: "2", title: "Strategize", copy: "Craft a custom plan that aligns with your goals." },
+    { number: "3", title: "Build", copy: "Design, develop, and implement your solution." },
+    { number: "4", title: "Launch", copy: "Test everything and launch with confidence." },
+    { number: "5", title: "Grow", copy: "Optimize, automate, and keep you winning." },
+  ],
+  testimonials: [
+    {
+      quote:
+        "Erick Built It took our outdated website and turned it into our number-one lead generator.",
+      name: "Jason M.",
+      company: "Peak Construction",
+    },
+    {
+      quote:
+        "The AI agent feels like a team member. We never miss a lead now.",
+      name: "Sarah T.",
+      company: "FitTrack Pro",
+    },
+    {
+      quote:
+        "Our reviews went from almost none to a steady flow of five-stars. Business is booming!",
+      name: "Melissa R.",
+      company: "Revive Med Spa",
+    },
+  ],
+  social: {},
 } as const;
 
 export type NavItem = (typeof site.nav)[number];

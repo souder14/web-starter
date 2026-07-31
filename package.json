@@ -1,5 +1,5 @@
 {
-  "name": "web-starter",
+  "name": "erick-built-it",
   "private": true,
   "version": "1.0.0",
   "type": "module",
@@ -15,7 +15,7 @@
   "dependencies": {
     "@gsap/react": "^2.1.2",
     "gsap": "^3.15.0",
-    "lucide-react": "^1.27.0",
+    "lucide-react": "^0.468.0",
     "motion": "^12.43.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"

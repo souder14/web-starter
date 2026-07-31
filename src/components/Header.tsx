@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { site } from "../data/site";
 import { useActiveSection } from "../hooks/useActiveSection";
+import { Doodle } from "./Doodles";
+import { Logo } from "./Logo";
 
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -13,7 +15,7 @@ export function Header() {
   const activeSection = useActiveSection(sectionIds);
 
   useEffect(() => {
-    const updateHeader = () => setScrolled(window.scrollY > 28);
+    const updateHeader = () => setScrolled(window.scrollY > 24);
     updateHeader();
     window.addEventListener("scroll", updateHeader, { passive: true });
     return () => window.removeEventListener("scroll", updateHeader);
@@ -21,14 +23,11 @@ export function Header() {
 
   useEffect(() => {
     if (!menuOpen) return;
-
     const previousOverflow = document.body.style.overflow;
     const previousFocused = document.activeElement as HTMLElement | null;
     const menuButton = menuButtonRef.current;
     document.body.style.overflow = "hidden";
-
-    const menu = menuRef.current;
-    const focusable = menu?.querySelectorAll<HTMLElement>(
+    const focusable = menuRef.current?.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
     );
     focusable?.[0]?.focus();
@@ -58,19 +57,17 @@ export function Header() {
     };
   }, [menuOpen]);
 
-  const closeMenu = () => setMenuOpen(false);
-
   return (
     <>
       <motion.header
         className={`site-header ${scrolled ? "site-header--scrolled" : ""}`}
-        initial={{ opacity: 0, y: -16 }}
+        initial={{ opacity: 0, y: -18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div className="site-header__inner shell">
+        <div className="site-header__inner shell shell--wide">
           <a className="brand-mark" href="#home" aria-label={`${site.name} home`}>
-            <span className="brand-mark__text">{site.name}</span>
+            <Logo />
           </a>
 
           <nav className="desktop-nav" aria-label="Primary navigation">
@@ -86,6 +83,10 @@ export function Header() {
             ))}
           </nav>
 
+          <a className="header-cta sticker-button" href="#contact">
+            Let&apos;s build <ArrowUpRight size={18} aria-hidden />
+          </a>
+
           <button
             ref={menuButtonRef}
             type="button"
@@ -94,9 +95,10 @@ export function Header() {
             aria-controls="mobile-menu"
             onClick={() => setMenuOpen((open) => !open)}
           >
-            {menuOpen ? <X size={22} aria-hidden /> : <Menu size={22} aria-hidden />}
+            {menuOpen ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
             <span className="sr-only">{menuOpen ? "Close menu" : "Open menu"}</span>
           </button>
+          <Doodle kind="crown" className="header-crown" color="#f7f0e4" />
         </div>
       </motion.header>
 
@@ -109,17 +111,29 @@ export function Header() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
           >
             <nav aria-label="Mobile primary">
-              {site.nav.map((item) => (
-                <a key={item.id} href={`#${item.id}`} onClick={closeMenu}>
+              {site.nav.map((item, index) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span>0{index + 1}</span>
                   {item.label}
                 </a>
               ))}
             </nav>
+            <a
+              className="sticker-button mobile-menu__cta"
+              href="mailto:hello@erickbuiltit.com"
+              onClick={() => setMenuOpen(false)}
+            >
+              Start a project <ArrowUpRight aria-hidden />
+            </a>
           </motion.div>
         ) : null}
       </AnimatePresence>

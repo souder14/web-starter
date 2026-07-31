@@ -1,25 +1,50 @@
+import { Mail, MapPin } from "lucide-react";
 import { site } from "../data/site";
+import { Logo } from "./Logo";
 
 export function Footer() {
   const year = new Date().getFullYear();
-
   return (
-    <footer className="site-footer">
-      <div className="site-footer__inner shell">
-        <div>
-          <p className="site-footer__brand">{site.name}</p>
-          <p className="site-footer__tagline">{site.tagline}</p>
+    <footer className="site-footer ink-section">
+      <div className="site-footer__grid shell shell--wide">
+        <div className="footer-brand">
+          <Logo />
+          <p>Websites, AI agents, reviews, results.</p>
         </div>
-        <nav className="site-footer__nav" aria-label="Footer">
-          {site.nav.map((item) => (
-            <a key={item.id} href={`#${item.id}`}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <p className="site-footer__copy">
-          © {year} {site.name}. Starter template — replace before launch.
-        </p>
+        <div>
+          <p className="footer-label">Services</p>
+          <a href="#services">Web Design</a>
+          <a href="#services">Graphic Design</a>
+          <a href="#services">Software Development</a>
+          <a href="#agents">AI Agent Building</a>
+          <a href="#reviews">Review Management</a>
+        </div>
+        <div>
+          <p className="footer-label">Company</p>
+          <a href="#about">About</a>
+          <a href="#faq">Our Process</a>
+          <a href="#work">Case Studies</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div>
+          <p className="footer-label">Contact</p>
+          <a href={`mailto:${site.contact.email}`}>
+            <Mail size={15} aria-hidden />
+            {site.contact.email}
+          </a>
+          <span>
+            <MapPin size={15} aria-hidden />
+            {site.contact.location}
+          </span>
+        </div>
+      </div>
+      <div className="site-footer__bottom shell shell--wide">
+        <p>© {year} {site.name} All rights reserved.</p>
+        <div>
+          <span>Privacy Policy</span>
+          <span>Terms of Service</span>
+        </div>
       </div>
     </footer>
   );

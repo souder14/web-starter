@@ -31,6 +31,8 @@ npm run deploy   # Cloudflare — requires wrangler login
 
 ## Agent entrypoints
 
+## Agent entrypoints
+
 | File | Audience |
 |------|----------|
 | `AGENTS.md` | All coding agents (canonical) |
