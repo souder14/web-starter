@@ -370,29 +370,17 @@ function ProjectCarousel({ reducedMotion }: { reducedMotion: boolean }) {
   );
 }
 
-function RobotIllustration() {
+function AgentIllustration() {
   return (
-    <svg
+    <img
       className="robot-illustration"
-      viewBox="0 0 340 350"
-      role="img"
-      aria-label="Friendly AI robot waving"
-      data-doodle
-    >
-      <g fill="none" stroke="#080808" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round">
-        <path fill="#f6f0e5" d="M98 114c0-35 25-63 62-63h28c38 0 64 27 64 63v38c0 30-23 53-53 53h-49c-30 0-52-23-52-53Z" />
-        <path fill="#151515" d="M120 105c0-20 15-36 35-36h42c20 0 36 16 36 36v31c0 20-16 36-36 36h-42c-20 0-35-16-35-36Z" />
-        <ellipse cx="158" cy="121" rx="12" ry="18" fill="#ffdf00" stroke="none" />
-        <ellipse cx="201" cy="121" rx="12" ry="18" fill="#ffdf00" stroke="none" />
-        <path d="M156 153c15 10 32 10 46 0" stroke="#ffdf00" />
-        <path fill="#f6f0e5" d="M118 196h115l13 102-134 2Z" />
-        <path fill="#d8d6d0" d="m119 213-46 22-25-24-17 22 42 54 39-14" />
-        <path fill="#d8d6d0" d="m233 214 47-46 27 20-46 75-20-3" />
-        <path d="M142 231h66M137 251h76M148 272h56" strokeWidth="4" />
-        <path d="M152 52V30h52v23" />
-        <path fill="#ffdf00" d="m164 31 9-19 9 19" />
-      </g>
-    </svg>
+      src="/images/ai-agent.svg"
+      alt="AI agent coordinating automated conversations and business tasks"
+      width="1200"
+      height="896"
+      loading="lazy"
+      decoding="async"
+    />
   );
 }
 
@@ -534,11 +522,21 @@ export default function App() {
           <section id="agents" className="split-feature section-edge">
             <article className="agent-panel blue-section">
               <div className="split-feature__inner" data-reveal>
-                <h2>AI agents that work while you <em>sleep.</em></h2>
+                <header className="feature-heading">
+                  <span className="feature-kicker">AI automation / always on</span>
+                  <h2>AI agents that work while you <em>sleep.</em></h2>
+                  <p className="feature-lead">
+                    Give every lead a fast, helpful response—then keep the conversation moving without adding more busywork.
+                  </p>
+                </header>
                 <Doodle kind="crown" className="agent-crown" color="#ffdf00" />
                 <Doodle kind="sprinkles" className="agent-sprinkles" color="#090909" />
-                <RobotIllustration />
-                <div className="agent-list">
+                <div className="agent-showcase">
+                  <figure className="agent-visual">
+                    <AgentIllustration />
+                    <figcaption><span aria-hidden />Active 24/7</figcaption>
+                  </figure>
+                  <ul className="agent-list">
                   {[
                     "Answer questions instantly",
                     "Qualify leads",
@@ -546,38 +544,64 @@ export default function App() {
                     "Follow up automatically",
                     "Never miss a lead again",
                   ].map((item) => (
-                    <span key={item}><Check size={16} aria-hidden />{item}</span>
+                    <li key={item}><Check size={17} strokeWidth={3} aria-hidden />{item}</li>
                   ))}
+                  </ul>
                 </div>
-                <a className="button button--paper agent-cta" href="#contact">
-                  Meet your AI agent <ArrowRight size={17} aria-hidden />
-                </a>
+                <footer className="feature-footer">
+                  <a className="button button--paper agent-cta" href="#contact">
+                    Meet your AI agent <ArrowRight size={17} aria-hidden />
+                  </a>
+                  <span className="feature-note">Built around your workflow.</span>
+                </footer>
               </div>
             </article>
 
             <article id="reviews" className="reviews-panel pink-section">
               <div className="split-feature__inner" data-reveal>
-                <h2>More 5-star reviews.<br />More trust.<br /><em>More customers.</em></h2>
+                <header className="feature-heading">
+                  <span className="feature-kicker">Google reputation / made simple</span>
+                  <h2>More 5-star reviews.<br />More trust.<br /><em>More customers.</em></h2>
+                  <p className="feature-lead">
+                    Turn happy customer moments into a steady review engine that builds credibility before prospects ever call.
+                  </p>
+                </header>
                 <Doodle kind="bolt" className="reviews-bolt" color="#f7f0e4" />
-                <div className="google-card paper-card">
-                  <span className="google-g" aria-hidden>G</span>
-                  <div>
-                    <RatingStars />
-                    <p>Erick helped us turn a quiet profile into a steady source of customer trust.</p>
-                    <small>— A growing local business</small>
-                  </div>
+                <div className="reviews-showcase">
+                  <figure className="google-card paper-card">
+                    <div className="google-card__top">
+                      <span className="google-g" aria-hidden>G</span>
+                      <div>
+                        <strong>Google reviews</strong>
+                        <RatingStars />
+                      </div>
+                      <span className="google-card__score" aria-label="5 point 0 out of 5">5.0</span>
+                    </div>
+                    <blockquote>“Erick helped us turn a quiet profile into a steady source of customer trust.”</blockquote>
+                    <figcaption>— A growing local business</figcaption>
+                  </figure>
+                  <ul className="review-benefits">
+                    <li>
+                      <MessageCircleMore aria-hidden />
+                      <span><strong>Automatic requests</strong><small>Reach customers at the right moment.</small></span>
+                    </li>
+                    <li>
+                      <Star aria-hidden />
+                      <span><strong>More 5-star reviews</strong><small>Make sharing great feedback effortless.</small></span>
+                    </li>
+                    <li>
+                      <Target aria-hidden />
+                      <span><strong>Trust that converts</strong><small>Build authority where buyers look first.</small></span>
+                    </li>
+                  </ul>
                 </div>
-                <div className="review-benefits">
-                  <span><MessageCircleMore aria-hidden />Automatic requests</span>
-                  <span><Star aria-hidden />Get more 5-star reviews</span>
-                  <span><Target aria-hidden />Build trust & authority</span>
-                  <span><BarChart3 aria-hidden />Dominate your market</span>
-                </div>
-                <a className="button button--ink reviews-cta" href="#contact">
-                  Boost my reviews <ArrowRight size={17} aria-hidden />
-                </a>
+                <footer className="feature-footer reviews-footer">
+                  <a className="button button--ink reviews-cta" href="#contact">
+                    Boost my reviews <ArrowRight size={17} aria-hidden />
+                  </a>
+                  <aside className="reputation-note">Your <em>reputation</em> is your competitive advantage.</aside>
+                </footer>
               </div>
-              <aside className="reputation-note">Your <em>reputation</em> is your competitive advantage.</aside>
               <Doodle kind="scribble" className="reviews-scribble" color="#f7f0e4" />
               <Doodle kind="cross" className="reviews-cross" color="#090909" />
             </article>
