@@ -20,7 +20,7 @@ import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { AnimatedStat } from "./components/AnimatedStat";
-import { SketchEdge, SketchFilters } from "./components/Sketch";
+import { SketchEdge, SketchFilters, SketchRect } from "./components/Sketch";
 import { site } from "./data/site";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { useReducedMotion } from "./hooks/useReducedMotion";
@@ -441,30 +441,35 @@ export default function App() {
                 <h2 id="services-title">Creative services that get results.</h2>
               </div>
               <div className="services-grid">
-                {site.services.map((service) => (
-                  <article className="service-card paper-card" key={service.title} data-reveal>
-                    <a
-                      className="service-card__link"
-                      href="#contact"
-                      aria-label={`Learn more about ${service.title}`}
-                    >
-                      <img
-                        className="service-card__image"
-                        src={service.image}
-                        alt=""
-                        width="1536"
-                        height="1024"
-                        loading="lazy"
-                        decoding="async"
-                      />
-                      <h3>{service.title}</h3>
-                      <p>{service.copy}</p>
-                      <span className="service-card__cta">
-                        Learn more <ArrowRight size={17} strokeWidth={3} aria-hidden />
-                      </span>
-                    </a>
-                  </article>
-                ))}
+                {site.services.map((service, index) => {
+                  const ctaTones = ["blue", "pink", "purple", "sky", "orange"] as const;
+                  const ctaTone = ctaTones[index] ?? "blue";
+                  return (
+                    <article className="service-card paper-card" key={service.title} data-reveal>
+                      <a
+                        className="service-card__link"
+                        href="#contact"
+                        aria-label={`Learn more about ${service.title}`}
+                      >
+                        <img
+                          className="service-card__image"
+                          src={service.image}
+                          alt=""
+                          width="1536"
+                          height="1024"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <h3>{service.title}</h3>
+                        <p>{service.copy}</p>
+                        <span className={`service-card__cta service-card__cta--${ctaTone}`}>
+                          <SketchRect className="service-card__cta-frame" strokeWidth={3} />
+                          Learn more <ArrowRight size={17} strokeWidth={3} aria-hidden />
+                        </span>
+                      </a>
+                    </article>
+                  );
+                })}
               </div>
             </div>
             <Doodle kind="scribble" className="services-scribble" color="#090909" />

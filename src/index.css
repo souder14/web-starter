@@ -403,14 +403,6 @@ blockquote {
   transform: translateY(1px);
 }
 
-.hero-cta__pill {
-  top: -4px;
-  left: -5px;
-  width: calc(100% + 10px);
-  height: calc(100% + 8px);
-  color: var(--ink);
-}
-
 .menu-toggle {
   position: relative;
   display: inline-flex;
@@ -589,12 +581,14 @@ blockquote {
 .hero-cta {
   position: relative;
   display: inline-flex;
-  min-height: 44px;
+  min-height: 48px;
   align-items: center;
+  justify-content: center;
   gap: 11px;
-  padding: 10px 24px;
+  padding: 12px 24px;
   color: var(--ink);
-  border-radius: 999px;
+  border: 0;
+  border-radius: 2px;
   font-size: 0.86rem;
   font-weight: 900;
   letter-spacing: 0.06em;
@@ -603,6 +597,15 @@ blockquote {
   transition:
     transform 180ms ease,
     background-color 180ms ease;
+}
+
+/* Rough sharpie outline — same filter stack as the old pill CTAs */
+.hero-cta__frame {
+  top: -5px;
+  left: -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 10px);
+  color: var(--ink);
 }
 
 .hero-cta--yellow {
@@ -828,20 +831,54 @@ blockquote {
 }
 
 .service-card__cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   min-height: var(--service-cta-slot);
   margin: 0;
-  padding: 7px 16px;
+  padding: 8px 16px;
   color: var(--paper-light);
   background: var(--ink);
-  border-radius: 999px;
+  border: 0;
+  border-radius: 2px;
   font-size: clamp(0.7rem, 0.78vw, 0.78rem);
   font-weight: 900;
   letter-spacing: 0.035em;
   line-height: 1;
   text-transform: uppercase;
+}
+
+.service-card__cta--blue {
+  background: var(--blue);
+}
+
+.service-card__cta--pink {
+  background: var(--pink);
+}
+
+.service-card__cta--purple {
+  background: #7a2cff;
+}
+
+.service-card__cta--sky {
+  color: var(--ink);
+  background: #5ec8f2;
+}
+
+.service-card__cta--orange {
+  color: var(--ink);
+  background: var(--orange);
+}
+
+/* Same rough frame as hero CTAs — slightly thinner stroke */
+.service-card__cta-frame {
+  top: -4px;
+  left: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 8px);
+  color: var(--ink);
 }
 
 .services-scribble {

@@ -67,6 +67,41 @@ export function SketchPill({ className = "", color = "currentColor", strokeWidth
   );
 }
 
+/** Rectangular marker-style frame (sharpie border) for buttons and cards. */
+export function SketchRect({ className = "", color = "currentColor", strokeWidth = 4 }: SketchProps) {
+  return (
+    <svg
+      className={`sketch sketch-rect ${className}`}
+      viewBox="0 0 200 60"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {/* Slightly imperfect path so the displacement filter has character on all sides */}
+      <path
+        d="M5.2 6.1
+           C 28 4.6, 72 5.4, 118 4.8
+           S 176 5.9, 194.4 5.2
+           L 195.1 7.4
+           C 196.4 18, 195.6 30, 196.2 42
+           S 195.8 52, 194.6 54.8
+           L 192.1 55.4
+           C 168 56.8, 124 55.6, 78 56.2
+           S 24 55.1, 5.6 55.6
+           L 4.4 53.2
+           C 3.1 42, 4.2 28, 3.6 17
+           S 4.0 8.2, 5.2 6.1 Z"
+        fill="none"
+        stroke={color}
+        strokeWidth={strokeWidth}
+        strokeLinejoin="round"
+        vectorEffect="non-scaling-stroke"
+        filter="url(#sketch-frame)"
+      />
+    </svg>
+  );
+}
+
 export function SketchBubble({
   className = "",
   color = "#090909",

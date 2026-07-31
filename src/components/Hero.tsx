@@ -3,7 +3,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ArrowRight, CalendarDays, Shapes } from "lucide-react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { SketchPill } from "./Sketch";
+import { SketchRect } from "./Sketch";
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -51,13 +51,13 @@ export function Hero() {
 
           <div className="hero__actions" data-hero-actions>
             <a className="hero-cta hero-cta--yellow" href="#work">
-              <SketchPill className="hero-cta__pill" strokeWidth={4.5} />
+              <SketchRect className="hero-cta__frame" strokeWidth={4.5} />
               <Shapes size={19} strokeWidth={2.6} aria-hidden />
               <span>See my work</span>
               <ArrowRight size={17} strokeWidth={3} aria-hidden />
             </a>
             <a className="hero-cta hero-cta--paper" href="#contact">
-              <SketchPill className="hero-cta__pill" strokeWidth={4.5} />
+              <SketchRect className="hero-cta__frame" strokeWidth={4.5} />
               <CalendarDays size={19} strokeWidth={2.6} aria-hidden />
               <span>Book a free call</span>
             </a>
