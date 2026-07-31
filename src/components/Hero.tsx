@@ -4,7 +4,7 @@ import gsap from "gsap";
 import { ArrowRight, CalendarDays, Shapes } from "lucide-react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { HeroDoodles } from "./HeroDoodles";
-import { SketchBubble, SketchPill } from "./Sketch";
+import { SketchPill } from "./Sketch";
 
 export function Hero() {
   const heroRef = useRef<HTMLElement>(null);
@@ -17,38 +17,12 @@ export function Hero() {
       timeline
         .from("[data-hero-line]", { opacity: 0, y: 46, duration: 0.6, stagger: 0.09 }, 0.1)
         .from("[data-hero-copy]", { opacity: 0, y: 18, duration: 0.5 }, "-=0.25")
-        .from(
-          "[data-hero-pill]",
-          { opacity: 0, scaleX: 0.65, duration: 0.5, ease: "back.out(1.5)", transformOrigin: "left center" },
-          "-=0.28",
-        )
-        .from("[data-hero-actions] > *", { opacity: 0, y: 18, duration: 0.42, stagger: 0.09 }, "-=0.22")
+        .from("[data-hero-actions] > *", { opacity: 0, y: 18, duration: 0.42, stagger: 0.09 }, "-=0.18")
         .from(
           "[data-hero-stack]",
           { opacity: 0, x: 80, scale: 0.93, duration: 0.85 },
           "-=0.85",
-        )
-        .from(
-          "[data-hero-bubble]",
-          { opacity: 0, scale: 0.4, rotate: -10, duration: 0.55, ease: "back.out(1.7)" },
-          "-=0.35",
         );
-
-      gsap.utils.toArray<SVGSVGElement>("[data-hero-doodle]").forEach((doodle, index) => {
-        const direction = index % 2 === 0 ? -1 : 1;
-
-        gsap.to(doodle, {
-          x: direction * (2 + (index % 3)),
-          y: direction * (6 + (index % 4) * 1.5),
-          rotation: direction * (1.4 + (index % 3) * 0.65),
-          duration: 2 + (index % 5) * 0.28,
-          delay: index * -0.12,
-          repeat: -1,
-          yoyo: true,
-          ease: "sine.inOut",
-          transformOrigin: "50% 50%",
-        });
-      });
     },
     { scope: heroRef, dependencies: [reducedMotion] },
   );
@@ -69,10 +43,6 @@ export function Hero() {
             <span>Websites that convert. Designs that pop.</span>{" "}
             <span>Software that solves. AI agents that work 24/7.</span>{" "}
             <span>And Google reviews that boost trust.</span>
-          </p>
-
-          <p className="hero__pill" data-hero-pill>
-            One creative partner. Endless possibilities.
           </p>
 
           <div className="hero__actions" data-hero-actions>
@@ -111,19 +81,6 @@ export function Hero() {
             />
             <HeroDoodles />
           </div>
-
-          <p className="hero__bubble" data-hero-bubble>
-            <SketchBubble className="hero__bubble-shape" strokeWidth={4.5} />
-            <span className="hero__bubble-text">
-              Let&apos;s
-              <br />
-              build
-              <br />
-              something
-              <br />
-              awesome.
-            </span>
-          </p>
         </div>
       </div>
     </section>
