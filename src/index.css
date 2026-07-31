@@ -328,8 +328,6 @@ blockquote {
   width: 100%;
   height: 16px;
   color: var(--ink);
-  transform: rotate(-0.48deg) scaleX(1.025);
-  transform-origin: 50% 0;
 }
 
 .brand-mark {
@@ -515,9 +513,11 @@ blockquote {
   font-family: var(--font-display);
   font-size: clamp(2.9rem, 5.8vw, 5.5rem);
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   line-height: 0.88;
   text-transform: uppercase;
+  transform: rotate(-1.2deg);
+  transform-origin: left top;
 }
 
 .hero__title-line {
@@ -530,15 +530,30 @@ blockquote {
 
 .hero__copy {
   margin-bottom: 12px;
-  max-width: 46ch;
+  max-width: none;
   color: #2b2721;
-  font-size: clamp(0.94rem, 1.08vw, 1.08rem);
-  font-weight: 500;
-  line-height: 1.3;
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  font-weight: 600;
+  line-height: 1.32;
+  transform: rotate(-1.2deg);
+  transform-origin: left top;
 }
 
 .hero__copy span {
   display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.16rem, 1.45vw, 1.38rem);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 0.95;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero__copy span:last-child {
+  margin-bottom: 0;
 }
 
 .hero__pill {
@@ -1860,6 +1875,11 @@ blockquote {
 
   .hero__title {
     font-size: clamp(2.5rem, 10.5vw, 4rem);
+    transform: none;
+  }
+
+  .hero__copy {
+    transform: none;
   }
 
   .hero__visual {
@@ -1999,11 +2019,15 @@ blockquote {
   }
 
   .hero__copy {
-    font-size: 0.94rem;
+    font-size: 1rem;
+    line-height: 1.3;
   }
 
   .hero__copy span {
-    display: inline;
+    display: block;
+    margin-bottom: 5px;
+    font-size: clamp(1.05rem, 5.2vw, 1.26rem);
+    white-space: normal;
   }
 
   .hero__pill {
