@@ -1,11 +1,3 @@
-import {
-  Bot,
-  CodeXml,
-  MessagesSquare,
-  PanelsTopLeft,
-  PenTool,
-} from "lucide-react";
-
 export const site = {
   name: "Erick Built It.",
   shortName: "EBI",
@@ -31,27 +23,27 @@ export const site = {
     {
       title: "Web Design",
       copy: "High-converting websites that look killer and turn visitors into customers.",
-      icon: PanelsTopLeft,
+      image: "/images/service-card/web-design-icon.png",
     },
     {
       title: "Graphic Design",
       copy: "Bold branding, logos, and visuals that make your business unforgettable.",
-      icon: PenTool,
+      image: "/images/service-card/graphic-design-icon.png",
     },
     {
       title: "Software Development",
       copy: "Custom web apps and tools built to streamline and scale your business.",
-      icon: CodeXml,
+      image: "/images/service-card/software-development-icon.png",
     },
     {
       title: "AI Agent Building",
       copy: "Smart AI agents that answer, qualify, follow up, and keep business moving.",
-      icon: Bot,
+      image: "/images/service-card/ai-agent-icon.png",
     },
     {
       title: "Google Review Management",
       copy: "More five-star reviews, stronger trust, and a reputation that wins.",
-      icon: MessagesSquare,
+      image: "/images/service-card/review-management-icon.png",
     },
   ],
   projects: [

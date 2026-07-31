@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   ArrowRight,
+  ArrowUpRight,
   BarChart3,
   Check,
   CodeXml,
@@ -161,56 +162,82 @@ export default function App() {
         <main id="main-content">
           <Hero />
 
-          <section id="services" className="services-section yellow-section section-edge">
+          <section
+            id="services"
+            className="services-section yellow-section section-edge"
+            aria-labelledby="services-title"
+          >
             <SketchEdge className="services-section__edge" color="#ffdf00" />
-            <div className="services-layout shell shell--wide">
-              <div className="services-intro" data-reveal="tilt">
-                <span className="tab-label tab-label--pink">Services</span>
-                <h2>Solutions that move your business forward.</h2>
-                <Doodle kind="arrow" className="services-arrow services-arrow--top" />
-                <Doodle kind="arrow" className="services-arrow services-arrow--bottom" />
+            <div className="services-shell shell shell--wide">
+              <div className="services-heading" data-reveal="tilt">
+                <h2 id="services-title">Creative services that get results.</h2>
               </div>
               <div className="services-grid">
-                {site.services.map((service, index) => {
-                  const Icon = service.icon;
-                  return (
-                    <article className="service-card paper-card" key={service.title} data-reveal>
-                      <Icon size={44} strokeWidth={2.4} aria-hidden />
+                {site.services.map((service) => (
+                  <article className="service-card paper-card" key={service.title} data-reveal>
+                    <a
+                      className="service-card__link"
+                      href="#contact"
+                      aria-label={`Learn more about ${service.title}`}
+                    >
+                      <img
+                        className="service-card__image"
+                        src={service.image}
+                        alt=""
+                        width="1536"
+                        height="1024"
+                        loading="lazy"
+                        decoding="async"
+                      />
                       <h3>{service.title}</h3>
                       <p>{service.copy}</p>
-                      <span className="service-number">0{index + 1}</span>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-            <a className="floating-section-cta" href="#contact">
-              See all services <ArrowRight size={17} aria-hidden />
-            </a>
-            <Doodle kind="burst" className="services-burst" color="#ef2b86" />
-          </section>
-
-          <section id="work" className="work-section ink-section section-edge">
-            <div className="work-layout shell shell--wide">
-              <div className="work-intro" data-reveal="tilt">
-                <p className="section-script blue-text">Selected work.</p>
-                <h2>Real projects.<br />Real impact.</h2>
-                <a className="button button--paper button--small" href="#contact">
-                  View all case studies <ArrowRight size={17} aria-hidden />
-                </a>
-              </div>
-              <div className="project-grid">
-                {site.projects.map((project) => (
-                  <article className="project-card" key={project.title} data-reveal>
-                    <span className={`project-tag project-tag--${project.theme}`}>{project.tag}</span>
-                    <ProjectPreview theme={project.theme} />
-                    <h3>{project.title}</h3>
-                    <p>{project.subtitle}</p>
+                      <span className="service-card__cta">
+                        Learn more <ArrowRight size={14} strokeWidth={3} aria-hidden />
+                      </span>
+                    </a>
                   </article>
                 ))}
               </div>
             </div>
-            <Doodle kind="arrow" className="work-arrow" color="#f7f0e4" />
+            <Doodle kind="scribble" className="services-scribble" color="#090909" />
+            <Doodle kind="star" className="services-star" color="#090909" />
+            <Doodle kind="burst" className="services-burst" color="#ef2b86" />
+          </section>
+
+          <section
+            id="work"
+            className="work-section ink-section section-edge"
+            aria-labelledby="work-title"
+          >
+            <div className="work-shell shell shell--wide">
+              <div className="work-heading" data-reveal="tilt">
+                <h2 id="work-title">Recent projects</h2>
+                <p className="work-heading__impact">
+                  <ArrowRight size={23} strokeWidth={3} aria-hidden />
+                  Real projects. Real impact.
+                </p>
+              </div>
+              <div className="project-grid">
+                {site.projects.map((project) => (
+                  <article className="project-card" key={project.title} data-reveal>
+                    <a
+                      className="project-card__link"
+                      href="#contact"
+                      aria-label={`View the ${project.title} project`}
+                    >
+                      <ProjectPreview theme={project.theme} />
+                      <div className="project-card__meta">
+                        <h3>{project.title}</h3>
+                        <p>{project.subtitle}</p>
+                      </div>
+                      <ArrowUpRight className="project-card__arrow" size={19} strokeWidth={2.8} aria-hidden />
+                    </a>
+                  </article>
+                ))}
+              </div>
+            </div>
+            <Doodle kind="burst" className="work-burst" color="#ed2b82" />
+            <Doodle kind="scribble" className="work-scribble" color="#1167df" />
           </section>
 
           <section id="agents" className="split-feature section-edge">
