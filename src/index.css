@@ -206,6 +206,7 @@ blockquote {
   height: 70px;
   overflow: visible;
   pointer-events: none;
+  shape-rendering: geometricPrecision;
 }
 
 .hand-note,
@@ -863,6 +864,14 @@ blockquote {
   display: none;
 }
 
+.services-loop {
+  z-index: 4;
+  right: 3.5%;
+  bottom: 8%;
+  width: 52px;
+  transform: rotate(-18deg);
+}
+
 /* Work */
 .work-section {
   padding: 24px 0 30px;
@@ -1145,6 +1154,14 @@ blockquote {
   transform: rotate(-23deg);
 }
 
+.work-zigzag {
+  z-index: 1;
+  top: 44%;
+  left: -17px;
+  width: 62px;
+  transform: rotate(8deg);
+}
+
 /* AI + Reviews */
 .split-feature {
   display: grid;
@@ -1196,6 +1213,15 @@ blockquote {
   top: 15px;
   left: 315px;
   width: 62px;
+}
+
+.agent-sprinkles {
+  z-index: 1;
+  right: 2%;
+  bottom: 2%;
+  width: 76px;
+  opacity: 0.72;
+  transform: rotate(11deg);
 }
 
 .agent-list {
@@ -1354,9 +1380,38 @@ blockquote {
   height: 130px;
 }
 
+.reviews-cross {
+  z-index: 1;
+  right: 4%;
+  bottom: 29%;
+  width: 42px;
+  opacity: 0.62;
+  transform: rotate(9deg);
+}
+
 /* Stats */
 .stats-section {
+  position: relative;
   padding: 28px 0;
+  overflow: hidden;
+}
+
+.stats-spiral {
+  z-index: 0;
+  top: -16px;
+  left: -24px;
+  width: 72px;
+  opacity: 0.8;
+  transform: rotate(-13deg);
+}
+
+.stats-swipe {
+  z-index: 0;
+  right: -28px;
+  bottom: -19px;
+  width: 88px;
+  opacity: 0.75;
+  transform: rotate(-18deg);
 }
 
 .stats-grid {
@@ -1567,9 +1622,37 @@ blockquote {
   width: 95px;
 }
 
+.process-marker-star {
+  z-index: 0;
+  top: 16px;
+  right: 3%;
+  width: 54px;
+  opacity: 0.9;
+  transform: rotate(8deg);
+}
+
 /* Founder and testimonials */
 .about-reviews {
+  position: relative;
   padding: 0;
+  overflow: hidden;
+}
+
+.about-flower {
+  z-index: 3;
+  top: 10px;
+  left: 48.5%;
+  width: 54px;
+  transform: rotate(-9deg);
+}
+
+.about-zigzag {
+  z-index: 3;
+  right: -18px;
+  bottom: 4px;
+  width: 70px;
+  opacity: 0.82;
+  transform: rotate(-27deg);
 }
 
 .about-reviews__grid {
@@ -1746,6 +1829,14 @@ blockquote {
   bottom: -17px;
   width: 82px;
   height: 82px;
+}
+
+.final-marker-star {
+  z-index: 1;
+  top: -36px;
+  left: 43%;
+  width: 58px;
+  transform: rotate(-8deg);
 }
 
 .final-cta aside {

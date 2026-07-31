@@ -202,6 +202,7 @@ export default function App() {
             <Doodle kind="scribble" className="services-scribble" color="#090909" />
             <Doodle kind="star" className="services-star" color="#090909" />
             <Doodle kind="burst" className="services-burst" color="#ef2b86" />
+            <Doodle kind="loop" className="services-loop" color="#1167df" />
           </section>
 
           <section
@@ -238,6 +239,7 @@ export default function App() {
             </div>
             <Doodle kind="burst" className="work-burst" color="#ed2b82" />
             <Doodle kind="scribble" className="work-scribble" color="#1167df" />
+            <Doodle kind="zigzag" className="work-zigzag" color="#ffdf00" />
           </section>
 
           <section id="agents" className="split-feature section-edge">
@@ -245,6 +247,7 @@ export default function App() {
               <div className="split-feature__inner" data-reveal>
                 <h2>AI agents that work while you <em>sleep.</em></h2>
                 <Doodle kind="crown" className="agent-crown" color="#ffdf00" />
+                <Doodle kind="sprinkles" className="agent-sprinkles" color="#090909" />
                 <RobotIllustration />
                 <div className="agent-list">
                   {[
@@ -287,6 +290,7 @@ export default function App() {
               </div>
               <aside className="reputation-note">Your <em>reputation</em> is your competitive advantage.</aside>
               <Doodle kind="scribble" className="reviews-scribble" color="#f7f0e4" />
+              <Doodle kind="cross" className="reviews-cross" color="#090909" />
             </article>
           </section>
 
@@ -304,6 +308,8 @@ export default function App() {
               ))}
               <div className="stats-bubble hand-note">Your business<br />could be next.</div>
             </div>
+            <Doodle kind="spiral" className="stats-spiral" color="#ed2b82" />
+            <Doodle kind="swipe" className="stats-swipe" color="#1167df" />
           </section>
 
           <section id="faq" className="faq-process ink-section section-edge">
@@ -335,6 +341,7 @@ export default function App() {
               </div>
             </div>
             <Doodle kind="scribble" className="process-scribble" color="#f7f0e4" />
+            <Doodle kind="markerStar" className="process-marker-star" color="#ffdf00" />
           </section>
 
           <section id="about" className="about-reviews paper section-edge">
@@ -375,6 +382,8 @@ export default function App() {
                 </a>
               </article>
             </div>
+            <Doodle kind="flower" className="about-flower" color="#ed2b82" />
+            <Doodle kind="zigzag" className="about-zigzag" color="#090909" />
           </section>
 
           <section id="contact" className="final-cta yellow-section section-edge">
@@ -386,6 +395,7 @@ export default function App() {
               </a>
               <span className="final-note hand-note">No pressure.<br />Just possibilities.</span>
               <Doodle kind="arrow" className="final-arrow" />
+              <Doodle kind="markerStar" className="final-marker-star" color="#ed2b82" />
               <aside>Built different.<br />Focused on getting you real results.</aside>
             </div>
           </section>
