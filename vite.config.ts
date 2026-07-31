@@ -56,6 +56,16 @@ function cloudflarePagesAssetFilter(): Plugin {
 export default defineConfig({
   plugins: [react(), tailwindcss(), cloudflarePagesAssetFilter()],
   publicDir: "assets",
+  // Ignore browser partial downloads / temp locks in assets (avoids EBUSY watcher crash on Windows)
+  server: {
+    watch: {
+      ignored: [
+        "**/*.crdownload",
+        "**/*.tmp",
+        "**/Unconfirmed *",
+      ],
+    },
+  },
   build: {
     target: "es2022",
   },
