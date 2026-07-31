@@ -487,8 +487,9 @@ blockquote {
 /* Hero */
 .hero {
   position: relative;
+  z-index: 5; /* keep doodles / stack above the section below */
   padding-top: var(--header-height);
-  overflow: clip;
+  overflow: visible; /* let scribbles hang over the fold instead of clipping */
   --stack-w: min(57.5vw, 770px);
   --stack-h: calc(var(--stack-w) * 0.7467);
   --hero-stage-h: clamp(380px, 40vw, 540px);
@@ -624,10 +625,11 @@ blockquote {
 
 .hero__visual {
   position: absolute;
-  z-index: 1;
+  z-index: 2;
   top: -7px;
   right: -1.5vw;
   width: var(--stack-w);
+  pointer-events: none;
 }
 
 .hero__stack {
@@ -635,6 +637,7 @@ blockquote {
   width: 100%;
   aspect-ratio: 1200 / 896;
   pointer-events: none;
+  overflow: visible;
 }
 
 .hero__stack img {
@@ -654,8 +657,9 @@ blockquote {
   z-index: 3;
 }
 
+/* Scribbles always paint above paint + founder and over the next section */
 .hero__doodles {
-  z-index: 4;
+  z-index: 6;
 }
 
 .hero__bubble {
@@ -692,16 +696,24 @@ blockquote {
 /* Services */
 .services-section {
   padding: 22px 0 30px;
-  overflow: hidden;
+  overflow: visible;
+}
+
+.services-section.section-edge {
+  border-top: 0;
+}
+
+.services-section.section-edge::before {
+  display: none;
 }
 
 .services-section__edge {
   z-index: 4;
-  top: -13px;
+  top: -15px;
   right: 0;
   left: 0;
   width: 100%;
-  height: 16px;
+  height: 18px;
   transform: scaleY(-1);
 }
 
@@ -740,8 +752,14 @@ blockquote {
 }
 
 .service-card {
+  --service-card-min-height: 300px;
+  --service-icon-slot: clamp(76px, 6vw, 92px);
+  --service-title-slot: clamp(2.42rem, 3.5vw, 3.15rem);
+  --service-copy-slot: clamp(4.25rem, 5.2vw, 4.5rem);
+  --service-cta-slot: 36px;
   position: relative;
-  min-height: 224px;
+  display: flex;
+  min-height: var(--service-card-min-height);
   overflow: hidden;
   border: 1px solid rgba(9, 9, 9, 0.08);
   border-radius: 16px;
@@ -757,10 +775,18 @@ blockquote {
 }
 
 .service-card__link {
-  display: flex;
-  min-height: 224px;
-  flex-direction: column;
+  display: grid;
+  flex: 1;
+  min-height: var(--service-card-min-height);
+  grid-template-rows:
+    var(--service-icon-slot)
+    var(--service-title-slot)
+    var(--service-copy-slot)
+    var(--service-cta-slot);
+  align-content: center;
   align-items: center;
+  justify-items: center;
+  row-gap: 8px;
   padding: 13px 12px 11px;
   overflow: hidden;
   text-align: center;
@@ -769,13 +795,17 @@ blockquote {
 .service-card__image {
   width: auto;
   max-width: 100%;
-  height: clamp(76px, 6vw, 92px);
-  margin-bottom: 10px;
+  height: var(--service-icon-slot);
+  margin: 0;
   object-fit: contain;
 }
 
 .service-card h3 {
-  margin: 0 0 9px;
+  display: flex;
+  width: 80%;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
   font-family: var(--font-display);
   font-size: clamp(1.16rem, 1.65vw, 1.5rem);
   font-weight: 400;
@@ -784,19 +814,21 @@ blockquote {
 }
 
 .service-card p {
+  align-self: start;
+  width: 75%;
   max-width: 205px;
   margin: 0;
   font-size: clamp(0.82rem, 0.96vw, 0.96rem);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.28;
 }
 
 .service-card__cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  min-height: 36px;
-  margin-top: auto;
+  min-height: var(--service-cta-slot);
+  margin: 0;
   padding: 7px 16px;
   color: var(--paper-light);
   background: var(--ink);
@@ -1835,9 +1867,10 @@ blockquote {
     max-width: 50%;
   }
 
-  .service-card,
-  .service-card__link {
-    min-height: 214px;
+  .service-card {
+    --service-card-min-height: 312px;
+    --service-title-slot: 3.6rem;
+    --service-copy-slot: 5.25rem;
   }
 
   .reputation-note {
@@ -1873,6 +1906,13 @@ blockquote {
 
   .founder-image-wrap img {
     right: -70px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .service-card {
+    --service-card-min-height: 330px;
+    --service-copy-slot: 6.25rem;
   }
 }
 
@@ -1943,9 +1983,11 @@ blockquote {
     grid-column: 1 / -1;
   }
 
-  .service-card,
-  .service-card__link {
-    min-height: 218px;
+  .service-card {
+    --service-card-min-height: 280px;
+    --service-icon-slot: 84px;
+    --service-title-slot: 2.7rem;
+    --service-copy-slot: 4rem;
   }
 
   .work-heading {
@@ -2122,19 +2164,14 @@ blockquote {
   }
 
   .service-card {
-    min-height: 224px;
+    --service-card-min-height: 290px;
+    --service-icon-slot: 92px;
+    --service-title-slot: 3rem;
+    --service-copy-slot: 3.55rem;
   }
 
   .service-card__link {
-    min-height: 224px;
     padding: 15px 18px 13px;
-  }
-
-  .service-card__image {
-    width: auto;
-    max-width: 100%;
-    height: 92px;
-    margin-bottom: 12px;
   }
 
   .service-card h3 {
