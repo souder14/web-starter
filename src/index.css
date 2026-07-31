@@ -987,155 +987,62 @@ blockquote {
   box-shadow: none;
 }
 
-.project-preview--fitness {
-  background: #17161b;
-}
-
-.mock-nav {
+.project-preview--placeholder {
   display: flex;
-  height: 24px;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 8px;
-  background: #090909;
-  color: #fff;
-  font-size: 0.5rem;
-}
-
-.mock-nav b {
-  color: var(--pink);
-}
-
-.mock-fitness-copy {
-  position: absolute;
-  z-index: 2;
-  top: 53px;
-  left: 12px;
-  display: flex;
-  flex-direction: column;
-  font-family: var(--font-display);
-  line-height: 0.95;
-}
-
-.mock-fitness-copy small {
-  color: var(--yellow);
-}
-
-.mock-person {
-  position: absolute;
-  right: 16px;
-  bottom: -22px;
-  width: 74px;
-  height: 126px;
-  background: linear-gradient(110deg, #3d2117 45%, #d9733e 46% 58%, #111 59%);
-  border-radius: 48% 48% 8% 8%;
-  transform: rotate(-9deg);
-}
-
-.project-preview--brand {
-  display: flex;
-  align-items: end;
   justify-content: center;
-  gap: 8px;
-  padding-bottom: 16px;
-  background: linear-gradient(135deg, #111, #3c3934);
+  gap: 5px;
+  color: #7d776d;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 8px, rgba(9, 9, 9, 0.025) 8px 9px),
+    #e4ded2;
 }
 
-.mock-bag,
-.mock-bottle,
-.mock-jar {
-  display: grid;
-  place-items: center;
-  color: #eee4d7;
-  background: #111;
-  border: 1px solid #b39b75;
-  font-family: serif;
-}
-
-.mock-bag { width: 82px; height: 90px; }
-.mock-bottle { width: 38px; height: 72px; border-radius: 3px 3px 8px 8px; }
-.mock-jar { width: 46px; height: 40px; border-radius: 3px 3px 8px 8px; }
-
-.project-preview--software {
-  display: grid;
-  grid-template-columns: 24% 1fr;
-  padding: 8px;
-  background: #e8edf6;
-}
-
-.mock-sidebar {
-  background: #162b4a;
-  border-radius: 3px 0 0 3px;
-}
-
-.mock-dashboard {
-  padding: 10px;
-  background: #fff;
-}
-
-.mock-dashboard > span {
-  display: block;
-  width: 45%;
-  height: 8px;
-  margin-bottom: 14px;
-  background: #d6dbe4;
-}
-
-.mock-chart {
-  display: flex;
-  height: 74px;
-  align-items: end;
-  gap: 6px;
-  padding: 8px;
-  background: #f4f6fb;
-}
-
-.mock-chart i {
-  width: 11%;
-  background: var(--blue);
-  border-radius: 2px 2px 0 0;
-}
-
-.project-preview--contractor {
-  background: #99a3a9;
-}
-
-.mock-house {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 65%;
-  height: 80%;
-  background: #5a666d;
-  clip-path: polygon(15% 20%, 50% 0, 100% 18%, 100% 100%, 0 100%, 0 45%);
-}
-
-.mock-house i {
+.project-placeholder__frame {
   position: relative;
-  display: inline-block;
-  width: 17%;
-  height: 36%;
-  margin: 48px 6px 0;
-  background: #bbd7e7;
-  border: 2px solid #2b353b;
+  width: 48px;
+  height: 36px;
+  margin-bottom: 4px;
+  overflow: hidden;
+  border: 2px solid currentColor;
+  border-radius: 2px;
 }
 
-.mock-contractor-copy {
+.project-placeholder__sun {
   position: absolute;
-  z-index: 2;
-  top: 40px;
-  left: 9px;
-  display: flex;
-  flex-direction: column;
-  padding: 8px;
-  color: #fff;
-  background: rgba(0, 0, 0, 0.74);
-  font-family: var(--font-display);
-  line-height: 1;
+  top: 6px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  border-radius: 50%;
 }
 
-.mock-contractor-copy span {
-  color: var(--yellow);
+.project-placeholder__landscape {
+  position: absolute;
+  right: -5px;
+  bottom: -11px;
+  left: -5px;
+  height: 27px;
+  border: 2px solid currentColor;
+  transform: rotate(-9deg) skewX(-22deg);
+}
+
+.project-placeholder__label {
+  font-family: var(--font-display);
+  font-size: clamp(0.82rem, 1.1vw, 1rem);
+  letter-spacing: 0.035em;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.project-preview--placeholder small {
+  color: #8f887d;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
 .work-burst {

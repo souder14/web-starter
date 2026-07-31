@@ -25,46 +25,19 @@ import { useReducedMotion } from "./hooks/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function ProjectPreview({ theme }: { theme: (typeof site.projects)[number]["theme"] }) {
-  if (theme === "fitness") {
-    return (
-      <div className="project-preview project-preview--fitness">
-        <div className="mock-nav"><b>IRON PEAK</b><span>TRAIN HARDER</span></div>
-        <div className="mock-fitness-copy"><small>NO EXCUSES.</small><b>BUILD YOUR<br />STRONGEST SELF.</b></div>
-        <div className="mock-person" aria-hidden />
-      </div>
-    );
-  }
-  if (theme === "brand") {
-    return (
-      <div className="project-preview project-preview--brand">
-        <div className="mock-bag"><span>LS</span></div>
-        <div className="mock-bottle"><span>LS</span></div>
-        <div className="mock-jar"><span>LS</span></div>
-      </div>
-    );
-  }
-  if (theme === "software") {
-    return (
-      <div className="project-preview project-preview--software">
-        <div className="mock-sidebar" />
-        <div className="mock-dashboard">
-          <span />
-          <div className="mock-chart">
-            {[45, 78, 56, 88, 64, 92, 73].map((height, index) => (
-              <i key={index} style={{ height: `${height}%` }} />
-            ))}
-          </div>
-        </div>
-      </div>
-    );
-  }
+function ProjectPreview({ title }: { title: string }) {
   return (
-    <div className="project-preview project-preview--contractor">
-      <div className="mock-house">
-        <i /><i /><i />
+    <div
+      className="project-preview project-preview--placeholder"
+      role="img"
+      aria-label={`Placeholder image for ${title}`}
+    >
+      <div className="project-placeholder__frame" aria-hidden="true">
+        <span className="project-placeholder__sun" />
+        <span className="project-placeholder__landscape" />
       </div>
-      <div className="mock-contractor-copy"><b>BUILT RIGHT.</b><span>ON TIME.</span></div>
+      <span className="project-placeholder__label">Project image</span>
+      <small>Coming soon</small>
     </div>
   );
 }
@@ -226,7 +199,7 @@ export default function App() {
                       href="#contact"
                       aria-label={`View the ${project.title} project`}
                     >
-                      <ProjectPreview theme={project.theme} />
+                      <ProjectPreview title={project.title} />
                       <div className="project-card__meta">
                         <h3>{project.title}</h3>
                         <p>{project.subtitle}</p>
