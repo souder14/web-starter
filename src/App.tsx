@@ -164,7 +164,7 @@ export default function App() {
 
           <section
             id="services"
-            className="services-section yellow-section section-edge"
+            className="services-section yellow-section"
             aria-labelledby="services-title"
           >
             <SketchEdge className="services-section__edge" color="#ffdf00" />

@@ -484,10 +484,15 @@ blockquote {
   background: var(--yellow);
 }
 
-/* Hero */
+/* Hero
+   Stacking (paper < services yellow edge < hanging visual/scribbles < copy):
+   - No z-index on .hero so it does not trap children under .services-section
+   - .services-section (6) paints above hero paper so the yellow rough edge stays on top of paper
+   - .hero__visual (7) paints above that edge so paint/founder/scribbles hang over the fold
+   - .hero__content (8) stays above the visual for readable copy
+*/
 .hero {
   position: relative;
-  z-index: 5; /* keep doodles / stack above the section below */
   padding-top: var(--header-height);
   overflow: visible; /* let scribbles hang over the fold instead of clipping */
   --stack-w: min(57.5vw, 770px);
@@ -502,7 +507,7 @@ blockquote {
 
 .hero__content {
   position: relative;
-  z-index: 4;
+  z-index: 8;
   max-width: 660px;
   padding: clamp(28px, 3.8vw, 50px) 0 28px clamp(22px, 5.6vw, 76px);
 }
@@ -625,7 +630,7 @@ blockquote {
 
 .hero__visual {
   position: absolute;
-  z-index: 2;
+  z-index: 7; /* above services yellow rough edge; keep edge intact underneath */
   top: -7px;
   right: -1.5vw;
   width: var(--stack-w);
@@ -695,25 +700,19 @@ blockquote {
 
 /* Services */
 .services-section {
+  position: relative;
+  z-index: 6;
   padding: 22px 0 30px;
   overflow: visible;
 }
 
-.services-section.section-edge {
-  border-top: 0;
-}
-
-.services-section.section-edge::before {
-  display: none;
-}
-
 .services-section__edge {
-  z-index: 4;
-  top: -15px;
-  right: 0;
-  left: 0;
-  width: 100%;
-  height: 18px;
+  z-index: 1;
+  top: -30px;
+  right: -1%;
+  left: -1%;
+  width: 102%;
+  height: 38px;
   transform: scaleY(-1);
 }
 
@@ -722,6 +721,10 @@ blockquote {
   position: relative;
   width: min(calc(100% - 140px), 1300px);
   margin-inline: auto;
+}
+
+.services-section .services-shell {
+  z-index: 2;
 }
 
 .services-heading {
@@ -841,15 +844,15 @@ blockquote {
 }
 
 .services-scribble {
-  z-index: 3;
-  top: 42%;
-  left: 1.1%;
-  width: 48px;
-  transform: rotate(92deg);
+  z-index: 4;
+  top: -26px;
+  left: 4.25%;
+  width: 60px;
+  transform: rotate(12deg);
 }
 
 .services-star {
-  z-index: 3;
+  z-index: 4;
   top: 13px;
   right: 2.7%;
   width: 30px;
