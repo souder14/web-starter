@@ -31,12 +31,12 @@ export function Hero() {
     <section ref={heroRef} id="home" className="hero paper" aria-label="Hero">
       <div className="hero__inner shell shell--wide">
         <div className="hero__content">
-          <h1 className="hero__title" aria-label="I build stuff that builds your business.">
-            <span className="hero__title-line" data-hero-line>I build stuff</span>
-            <span className="hero__title-line" data-hero-line>that builds</span>
+          <h1 className="hero__title" aria-label="I build the things that your business.">
+            <span className="hero__title-line" data-hero-line>I build the stuff</span>
             <span className="hero__title-line hero__title-line--accent" data-hero-line>
-              your business.
+              your business
             </span>
+            <span className="hero__title-line" data-hero-line>depends on.</span>
           </h1>
 
           <p className="hero__copy" data-hero-copy>

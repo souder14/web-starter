@@ -514,7 +514,7 @@ blockquote {
   font-size: clamp(2.9rem, 5.8vw, 5.5rem);
   font-weight: 400;
   letter-spacing: 0;
-  line-height: 0.88;
+  line-height: 1.0;
   text-transform: uppercase;
   transform: rotate(-1.2deg);
   transform-origin: left top;
