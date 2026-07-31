@@ -18,7 +18,7 @@ import { Doodle } from "./components/Doodles";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
-import { SketchFilters } from "./components/Sketch";
+import { SketchEdge, SketchFilters } from "./components/Sketch";
 import { site } from "./data/site";
 import { useReducedMotion } from "./hooks/useReducedMotion";
 
@@ -162,6 +162,7 @@ export default function App() {
           <Hero />
 
           <section id="services" className="services-section yellow-section section-edge">
+            <SketchEdge className="services-section__edge" color="#ffdf00" />
             <div className="services-layout shell shell--wide">
               <div className="services-intro" data-reveal="tilt">
                 <span className="tab-label tab-label--pink">Services</span>
