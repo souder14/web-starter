@@ -64,7 +64,7 @@ export function Hero() {
           <div className="hero__stack" data-hero-stack>
             <img
               className="hero__paint"
-              src="/images/hero/hero-yellow-paint.webp"
+              src="/images/hero/hero-yellow-paint%20copy.svg"
               alt=""
               width="1200"
               height="896"
